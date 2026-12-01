@@ -2,7 +2,6 @@ name: Build debug APK
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -10,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -q BluetoothConnect.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,9 +20,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - run: gradle assembleDebug --stacktrace -p BluetoothConnect
+      - run: gradle assembleDebug --stacktrace -p project
       - uses: actions/upload-artifact@v4
         with:
           name: BluetoothConnect-debug-apk
-          path: BluetoothConnect/app/build/outputs/apk/debug/*.apk
+          path: project/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
