@@ -19,9 +19,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - run: gradle assembleDebug --stacktrace
+      - run: gradle assembleDebug --stacktrace -p BluetoothConnect
       - uses: actions/upload-artifact@v4
         with:
           name: BluetoothConnect-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: BluetoothConnect/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
